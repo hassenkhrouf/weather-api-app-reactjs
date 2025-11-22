@@ -1,38 +1,49 @@
-.App {
-  text-align: center;
+
+body{
+  background-color: #0052d2 !important;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Font KUFI */
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-ExtraBold.ttf");
+  font-weight: 200;
+}
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-Thin.ttf");
+  font-weight: 300;
+}
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-Regular.ttf");
+  font-weight: 400;
+}
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-Medium.ttf");
+  font-weight: 500;
+}
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-SemiBold.ttf");
+  font-weight: 600;
+}
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-Bold.ttf");
+  font-weight: 700;
+}
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-ExtraBold.ttf");
+  font-weight: 800;
+}
+@font-face {
+  font-family: Kufi;
+  src: url("/public/fonts/NotoKufiArabic-Black.ttf");
+  font-weight: 900;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
