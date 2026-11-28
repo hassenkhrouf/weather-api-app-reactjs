@@ -32,14 +32,19 @@ function Weather() {
     i18n.changeLanguage(local);
     moment.locale(local);
     setTimeDate(moment().format("dddd, MMMM Do YYYY"));
-  }, [local]);
+  }, [local, i18n]);
 
   useEffect(() => {
     const source = axios.CancelToken.source();
     setTimeDate(moment().format("dddd, MMMM Do YYYY"));
+    const apiKey = process.env.REACT_APP_OPENWEATHER_API_KEY;
+    if (!apiKey) {
+      console.error("Missing REACT_APP_OPENWEATHER_API_KEY configuration.");
+      return () => source.cancel();
+    }
     axios
       .get(
-        "https://api.openweathermap.org/data/2.5/weather?lat=36.806389&lon=10.181667&appid=047e916e23372c01b60cb31363e9fb73",
+        `https://api.openweathermap.org/data/2.5/weather?lat=36.806389&lon=10.181667&appid=${apiKey}`,
         { cancelToken: source.token }
       )
       .then((response) => {
@@ -186,7 +191,7 @@ function Weather() {
             variant="text"
             onClick={handleLanguageChange}
           >
-            {local == "ar" ? "English" : "العربية"}
+            {local === "ar" ? "English" : "العربية"}
           </Button>
         </div>
       </Container>
